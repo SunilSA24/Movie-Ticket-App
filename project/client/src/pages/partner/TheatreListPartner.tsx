@@ -46,10 +46,22 @@ function TheaterListPartner() {
       title: "Email",
       dataIndex: "email",
     },
+    
     {
       key: "phone",
       title: "Phone",
       dataIndex: "phone",
+    },
+    {
+      key: "status",
+      title: "Status",
+      render: (_status: unknown, data: Theatre) => {
+        if(data.isActive){
+            return `Approved`
+        }else{
+            return `Pending/ Blocked`
+        }
+      }
     },
     {
       key: "action",

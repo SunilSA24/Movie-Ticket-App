@@ -6,5 +6,6 @@ export interface Theatre {
   address: string;
   email: string;
   phone: number;
+  isActive: boolean;
   owner: User["_id"];
 }

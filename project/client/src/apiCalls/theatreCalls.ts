@@ -45,3 +45,13 @@ export const getTheatreByOwner = async (ownerId?: string) => {
         return null;
     }
 }
+
+export const getAllTheatreAdmin = async() => {
+    try {
+        const response = await axiosInstance.get('api/theatre/all-theatre');
+        return response.data;
+    } catch (error) {
+        console.error('Failed to fetch theatres', error);
+        return null;
+    }
+}

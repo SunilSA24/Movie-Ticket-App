@@ -17,6 +17,10 @@ const theatreSchema = new mongoose.Schema({
         type: Number,
         required: true
     },
+    isActive: {
+        type: Boolean,
+        default: false,
+    },
     owner: {
         type: mongoose.Schema.Types.ObjectId,
         ref: 'User'
