@@ -20,6 +20,22 @@ showRouter.post('/add-show', async(req, res) => {
     }
 });
 
+showRouter.get('/get-all-show', async(req, res) => {
+    try {
+       const addShow = await ShowModel.find({}).populate('movie').populate('theatre');
+       res.status(200).send({
+        success: true,
+        message: 'Successfully get all shows',
+        data: addShow
+       })   
+    } catch (error) {
+        res.status(400).send({
+            success: false,
+            message: "Could not get the show",
+        })
+    }
+});
+
 showRouter.put('/update-show', async (req, res) => {
     try {
         const updatedShow = await ShowModel.findByIdAndUpdate(req.body.id, req.body);
