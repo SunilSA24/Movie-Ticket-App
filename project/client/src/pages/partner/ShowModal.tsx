@@ -14,17 +14,15 @@ interface ShoModalProps {
     setSelectedTheatre: (data: Theatre) => void;
 }
 
-function ShowModal({ isShowModalOpen, setShowModal, selectedTheatre, setSelectedTheatre }: ShoModalProps) {
+function ShowModal({ isShowModalOpen, setShowModal, selectedTheatre }: ShoModalProps) {
     const [isAddShowModalOpen, setAddShowModalOpen] = useState(false);
     const [shows, setShows] = useState<ShowRecord[]>([]);
     const [loading, setLoading] = useState(false);
 
-    console.log(selectedTheatre);
-
     const loadShows = async () => {
         setLoading(true);
         try {
-            const response = await getAllShows();
+            const response = await getAllShows({theatreId:selectedTheatre._id});
             if (!response.success) {
                 message.error(response.message || "Could not load shows.");
                 return;
@@ -41,7 +39,7 @@ function ShowModal({ isShowModalOpen, setShowModal, selectedTheatre, setSelected
         if (isShowModalOpen) {
             void loadShows();
         }
-    }, [isShowModalOpen]);
+    }, [isShowModalOpen, selectedTheatre._id]);
 
     const handleCancel = () => {
         setShowModal(false);

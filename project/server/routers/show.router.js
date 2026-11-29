@@ -20,9 +20,9 @@ showRouter.post('/add-show', async(req, res) => {
     }
 });
 
-showRouter.get('/get-all-show', async(req, res) => {
+showRouter.post('/get-all-show', async(req, res) => {
     try {
-       const addShow = await ShowModel.find({}).populate('movie').populate('theatre');
+       const addShow = await ShowModel.find({theatre:req.body.theatreId}).populate('movie').populate('theatre');
        res.status(200).send({
         success: true,
         message: 'Successfully get all shows',

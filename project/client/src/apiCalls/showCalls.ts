@@ -4,13 +4,16 @@ import type {
 } from '../models/show.model';
 import { axiosInstance } from './config';
 
+interface ShowTheatreById {
+    theatreId: string
+}
+
 export const addShow = async (values: ShowCreatePayload) => {
-    console.log(values);
     const res = await axiosInstance.post('/api/shows/add-show', values);
     return res.data;
 }
 
-export const getAllShows = async (): Promise<ShowsResponse> => {
-    const res = await axiosInstance.get<ShowsResponse>('/api/shows/get-all-show');
+export const getAllShows = async (payLoad: ShowTheatreById): Promise<ShowsResponse> => {
+    const res = await axiosInstance.post<ShowsResponse>('/api/shows/get-all-show', payLoad);
     return res.data;
 }
