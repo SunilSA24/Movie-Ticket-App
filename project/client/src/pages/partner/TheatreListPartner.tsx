@@ -7,10 +7,12 @@ import useUserController from "../../controlers/userController";
 import { deleteTheatre, getTheatreByOwner } from "../../apiCalls/theatreCalls";
 import type { Theatre } from "../../models/theatre.model";
 import DeleteModal from "../../component/DeleteModal";
+import ShowModal from "./ShowModal";
 
 function TheaterListPartner() {
   const [isModalOpen, setModalOpen] = useState<boolean>(false);
   const [isDeleteModalOpen, setDeleteModalOpen] = useState<boolean>(false);
+  const [isShowModalOpen, setShowModal] = useState<boolean>(false);
   const [selectedTheatre, setSelectedTheatre] = useState<Theatre | null>(null);
   const { userData } = useUserController();
   const [theatreList, setTheatreList] = useState<Theatre[]>([]);
@@ -46,28 +48,47 @@ function TheaterListPartner() {
       title: "Email",
       dataIndex: "email",
     },
+    
     {
       key: "phone",
       title: "Phone",
       dataIndex: "phone",
     },
     {
+      key: "status",
+      title: "Status",
+      render: (_status: unknown, data: Theatre) => {
+        if(data.isActive){
+            return `Approved`
+        }else{
+            return `Pending/ Blocked`
+        }
+      }
+    },
+    {
       key: "action",
       title: "Action",
-      render: (_text: unknown, record: Theatre) => (
+      render: (_text: unknown, data: Theatre) => (
         <div className="d-flex gap-5">
           <Button onClick={() => {
-            setSelectedTheatre(record);
+            setSelectedTheatre(data);
             setModalOpen(true);
           }}>
             <EditOutlined />
           </Button>
           <Button onClick={() => {
-            setSelectedTheatre(record);
+            setSelectedTheatre(data);
             setDeleteModalOpen(true);
           }}>
             <DeleteOutlined />
           </Button>
+          {data?.isActive && 
+          <Button onClick={() => {
+            setSelectedTheatre(data)
+            setShowModal(true)
+          }}>
+            + Shows 
+          </Button>}
         </div>
       ),
     },
@@ -122,6 +143,12 @@ function TheaterListPartner() {
           message="Are you sure you want to delete this theatre?"
         />
       )}
+
+      {isShowModalOpen && selectedTheatre && <ShowModal 
+      isShowModalOpen={isShowModalOpen} 
+      setShowModal={setShowModal}
+      selectedTheatre={selectedTheatre}
+      setSelectedTheatre={setSelectedTheatre}></ShowModal>}
     </>
   );
 }
