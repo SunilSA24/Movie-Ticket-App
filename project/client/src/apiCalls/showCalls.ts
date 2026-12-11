@@ -8,8 +8,8 @@ interface ShowTheatreById {
     theatreId: string
 }
 
-export const addShow = async (values: ShowCreatePayload) => {
-    const res = await axiosInstance.post('/api/shows/add-show', values);
+export const addShow = async (values: ShowCreatePayload): Promise<ShowsResponse> => {
+    const res = await axiosInstance.post<ShowsResponse>('/api/shows/add-show', values);
     return res.data;
 }
 

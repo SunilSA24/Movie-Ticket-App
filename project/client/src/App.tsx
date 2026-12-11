@@ -7,6 +7,7 @@ import ProtectedRoute from './component/ProtectedRoute';
 import PublicRoute from './component/PublicRoute';
 import Admin from './pages/admin';
 import Partner from './pages/partner';
+import SingleMovieDetails from './pages/SingleMovieDetails';
 
 function App() {
 
@@ -19,6 +20,7 @@ function App() {
           <Route path='/register' element={<PublicRoute><Register /></PublicRoute>} />
           <Route path='/admin' element={<Admin />} />
           <Route path='/partner' element={<Partner />} />
+          <Route path='/single-movie/:id' element={<SingleMovieDetails />}/>
         </Routes>
       </BrowserRouter>
     </>

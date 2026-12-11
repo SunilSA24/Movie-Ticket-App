@@ -2,6 +2,7 @@ import { Card, Tag,  Typography } from "antd";
 import { StarFilled } from "@ant-design/icons";
 import type { MovieModel } from "../models/movie.model";
 import "./MovieCard.scss";
+import { useNavigate } from "react-router-dom";
 
 const { Title } = Typography;
 
@@ -10,17 +11,22 @@ interface MovieCardProps {
 }
 
 function MovieCard({ movie }: MovieCardProps) {
+  const navigate = useNavigate();
   if (!movie) {
     return null;
   }
 
   const posterUrl = movie.posterPath || "https://via.placeholder.com/300x450?text=Movie";
   const ratingValue = movie.rating ?? 0;
+  const handleClick = () => {
+    navigate(`/single-movie/${movie._id}`)
+  }
 
   return (
     <Card
       className="movie-card"
       hoverable
+      onClick={handleClick}
       cover={
         <div className="movie-poster-wrapper">
           <img

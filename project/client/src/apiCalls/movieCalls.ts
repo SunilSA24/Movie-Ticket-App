@@ -41,3 +41,14 @@ export const deleteMovie = async (payLoad: MovieModel) => {
         return {} as MovieModel;
     }
 }
+
+export const getSingleMovieDetail = async(id:string): Promise<MovieModel> => {
+    try {
+        const res = await axiosInstance.get<MovieModel>(`api/movie/${id}`)
+        return res.data
+    } catch (error) {
+        console.error(error);
+        return {} as MovieModel
+    }
+    
+}

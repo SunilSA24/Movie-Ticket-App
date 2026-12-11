@@ -1,0 +1,192 @@
+.movie-details-page {
+  min-height: 100vh;
+  background: #f5f5f5;
+}
+
+.movie-hero {
+  position: relative;
+  min-height: 520px;
+  overflow: hidden;
+  background:
+    linear-gradient(90deg, rgba(16, 16, 16, 0.98) 0%, rgba(16, 16, 16, 0.88) 45%, rgba(16, 16, 16, 0.72) 100%),
+    var(--movie-backdrop) center / cover no-repeat;
+}
+
+.movie-hero::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: linear-gradient(180deg, transparent 55%, rgba(0, 0, 0, 0.45) 100%);
+}
+
+.movie-hero-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  width: min(1120px, calc(100% - 48px));
+  min-height: 520px;
+  margin: 0 auto;
+  padding: 48px 0;
+}
+
+.movie-details-poster {
+  flex: 0 0 280px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #111;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+
+  .ant-card-body {
+    padding: 0;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+  }
+}
+
+.movie-hero-info {
+  max-width: 640px;
+  color: #fff;
+
+  .movie-details-title {
+    margin-bottom: 20px;
+    color: #fff;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+  }
+}
+
+.movie-details-rating {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+
+  .anticon-star {
+    color: #fadb14;
+    font-size: 22px;
+  }
+
+  .ant-typography {
+    color: #fff;
+    font-size: 18px;
+  }
+}
+
+.movie-details-rate {
+  color: #fadb14;
+  font-size: 16px;
+}
+
+.movie-details-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+
+  .ant-tag {
+    margin: 0;
+    padding: 5px 12px;
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background: rgba(255, 255, 255, 0.12);
+    font-size: 14px;
+  }
+}
+
+.movie-details-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-bottom: 28px;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 16px;
+
+  span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+}
+
+.book-tickets-button {
+  min-width: 220px;
+  height: 48px;
+  border: none;
+  border-radius: 8px;
+  background: #f84464;
+  font-weight: 600;
+
+  &:hover {
+    background: #d93654 !important;
+  }
+}
+
+.movie-about {
+  width: min(1120px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 48px 0 64px;
+
+  h2 {
+    margin-bottom: 16px;
+  }
+
+  .ant-typography {
+    max-width: 780px;
+    color: #555;
+    font-size: 16px;
+    line-height: 1.7;
+  }
+}
+
+.movie-not-found {
+  padding: 64px 24px;
+  text-align: center;
+  font-size: 18px;
+}
+
+@media (max-width: 767px) {
+  .movie-hero {
+    min-height: auto;
+  }
+
+  .movie-hero-content {
+    flex-direction: column;
+    align-items: flex-start;
+    width: min(100% - 32px, 520px);
+    min-height: auto;
+    padding: 32px 0 40px;
+  }
+
+  .movie-details-poster {
+    flex-basis: auto;
+    width: min(220px, 70vw);
+  }
+
+  .movie-hero-info {
+    width: 100%;
+
+    .movie-details-title {
+      margin-bottom: 16px;
+    }
+  }
+
+  .movie-details-meta {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .book-tickets-button {
+    width: 100%;
+  }
+
+  .movie-about {
+    width: min(100% - 32px, 520px);
+    padding: 32px 0 48px;
+  }
+}
