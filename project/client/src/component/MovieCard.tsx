@@ -16,6 +16,7 @@ function MovieCard({ movie }: MovieCardProps) {
     return null;
   }
 
+  const languages = movie.language?.filter((language) => language?.trim()) ?? [];
   const posterUrl = movie.posterPath || "https://via.placeholder.com/300x450?text=Movie";
   const ratingValue = movie.rating ?? 0;
   const handleClick = () => {
@@ -48,11 +49,11 @@ function MovieCard({ movie }: MovieCardProps) {
         </Title>
 
         <div className="movie-tags">
-          {movie.language?.map((lang) => (
-            <Tag key={lang} color="blue">
-              {lang}
+          {languages.length > 0 && (
+            <Tag color="blue">
+              {languages.join(", ")}
             </Tag>
-          ))}
+          )}
 
           {movie.description && <Tag>{movie.description}</Tag>}
         </div>

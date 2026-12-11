@@ -23,6 +23,7 @@ function SingleMovieDetails() {
     );
   }
 
+  const languages = movie.language?.filter((language) => language?.trim()) ?? [];
   const releaseDate = new Date(movie.releaseDate).toLocaleDateString();
 
   return (
@@ -34,7 +35,7 @@ function SingleMovieDetails() {
         style={{ "--movie-backdrop": `url("${movie.posterPath}")` } as React.CSSProperties}
       >
         <div className="movie-hero-content">
-          <Card className="movie-details-poster" bordered={false}>
+          <Card className="movie-details-poster">
             <img src={movie.posterPath} alt={`${movie.title} poster`} />
           </Card>
 
@@ -56,10 +57,8 @@ function SingleMovieDetails() {
             )}
 
             <div className="movie-details-tags">
-              {movie.language.map((language) => (
-                <Tag key={language}>{language}</Tag>
-              ))}
-              <Tag>{movie.genre}</Tag>
+              {languages.length > 0 && <Tag>{languages.join(", ")}</Tag>}
+              {movie.genre?.trim() && <Tag>{movie.genre}</Tag>}
             </div>
 
             <div className="movie-details-meta">
